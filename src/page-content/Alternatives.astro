@@ -1,0 +1,61 @@
+---
+import InstagramCTA from '../components/InstagramCTA.astro';
+import AltFilter from '../components/AltFilter.tsx';
+import { useTranslations, localizePath } from '../i18n/utils';
+import { alternatives, CREATE_YOUR_OWN_CTA } from '../data/alternatives';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const labels = {
+  placeholder: t('search.placeholder'),
+  empty: t('search.empty'),
+  createYourOwn: t('createyourown'),
+  all: t('filter.all'),
+};
+
+const C = {
+  pt: {
+    kicker: 'Alternativas', h1: 'Saia do ecossistema das big techs',
+    lead: 'Para cada produto, opções soberanas, locais e livres. Busque por produto ou empresa.',
+    p1: 'Prefira soluções próprias e locais (self-host, fornecedores do seu país).',
+    p2a: 'Não há boa alternativa?', p2b: 'Crie a sua com a comunidade.',
+    p3: 'Use IA local (Ollama, llama.cpp, LM Studio) no lugar dos grandes provedores.',
+  },
+  en: {
+    kicker: 'Alternatives', h1: 'Leave the big tech ecosystem',
+    lead: 'For each product, sovereign, local and free options. Search by product or company.',
+    p1: 'Prefer your own, local solutions (self-host, vendors from your country).',
+    p2a: 'No good alternative?', p2b: 'Build your own with the community.',
+    p3: 'Use local AI (Ollama, llama.cpp, LM Studio) instead of the big providers.',
+  },
+  es: {
+    kicker: 'Alternativas', h1: 'Sal del ecosistema de las big tech',
+    lead: 'Para cada producto, opciones soberanas, locales y libres. Busca por producto o empresa.',
+    p1: 'Prefiere soluciones propias y locales (self-host, proveedores de tu país).',
+    p2a: '¿No hay buena alternativa?', p2b: 'Crea la tuya con la comunidad.',
+    p3: 'Usa IA local (Ollama, llama.cpp, LM Studio) en lugar de los grandes proveedores.',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.lead}</p>
+</section>
+
+<section class="container-page my-8">
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class="surface-card p-4 text-sm"><strong class="text-brand-2">1.</strong> {C.p1}</div>
+    <div class="surface-card p-4 text-sm"><strong class="text-brand-2">2.</strong> {C.p2a} <a class="link-inline" href={localizePath('community', lang)}>{C.p2b}</a></div>
+    <div class="surface-card p-4 text-sm"><strong class="text-brand-2">3.</strong> {C.p3}</div>
+  </div>
+</section>
+
+<div class="container-page my-8">
+  <AltFilter client:load data={alternatives} cyoCta={CREATE_YOUR_OWN_CTA} labels={labels} />
+</div>
+
+<InstagramCTA lang={lang} />

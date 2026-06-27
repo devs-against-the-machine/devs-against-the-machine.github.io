@@ -1,0 +1,57 @@
+---
+import { news, newsTags } from '../data/news';
+import { useTranslations } from '../i18n/utils';
+import { localeTag } from '../i18n/ui';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const sorted = [...news].sort((a, b) => (a.date < b.date ? 1 : -1));
+const fmt = (iso: string) =>
+  new Date(iso + 'T00:00:00').toLocaleDateString(localeTag[lang], { day: '2-digit', month: 'short', year: 'numeric' });
+---
+
+<div class="container-page">
+  <div class="flex flex-wrap gap-2" role="group" aria-label="Filter">
+    <button type="button" class="tag-chip data-[on=true]:border-brand data-[on=true]:text-brand-2" data-filter="all" data-on="true">
+      {t('filter.all')}
+    </button>
+    {newsTags.map((tg) => (
+      <button type="button" class="tag-chip data-[on=true]:border-brand data-[on=true]:text-brand-2" data-filter={tg.id}>
+        {tg.label}
+      </button>
+    ))}
+  </div>
+
+  <ul id="news-list" class="mt-6 grid gap-4 sm:grid-cols-2">
+    {sorted.map((n) => (
+      <li class="surface-card flex flex-col gap-2 p-5" data-tag={n.tag}>
+        <div class="flex items-center justify-between gap-2">
+          <span class="tag-chip">{newsTags.find((t) => t.id === n.tag)?.label}</span>
+          <time class="font-mono text-[11px] text-muted" datetime={n.date}>{fmt(n.date)}</time>
+        </div>
+        <h3 class="text-base leading-snug">{n.title}</h3>
+        <p class="text-sm text-muted">{n.summary}</p>
+        <a class="link-inline mt-auto pt-1 text-sm" href={n.source.url} target="_blank" rel="noopener">
+          {t('source.label')}: {n.source.outlet} ↗
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLLIElement>('#news-list [data-tag]');
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('data-on', String(b === btn)));
+      items.forEach((li) => {
+        const show = f === 'all' || li.dataset.tag === f;
+        li.style.display = show ? '' : 'none';
+      });
+    });
+  });
+</script>

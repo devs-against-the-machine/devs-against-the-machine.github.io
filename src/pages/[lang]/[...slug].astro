@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from 'astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pages, locales, type Lang } from '../../data/nav';
+
+import Home from '../../page-content/Home.astro';
+import Lie from '../../page-content/Lie.astro';
+import Cost from '../../page-content/Cost.astro';
+import Collapse from '../../page-content/Collapse.astro';
+import Shame from '../../page-content/Shame.astro';
+import News from '../../page-content/News.astro';
+import Alternatives from '../../page-content/Alternatives.astro';
+import Resist from '../../page-content/Resist.astro';
+import Community from '../../page-content/Community.astro';
+
+export const getStaticPaths = (() => {
+  const paths = [];
+  for (const lang of locales) {
+    for (const p of pages) {
+      const slug = p.slug[lang];
+      paths.push({ params: { lang, slug: slug || undefined }, props: { pageKey: p.key, lang } });
+    }
+  }
+  return paths;
+}) satisfies GetStaticPaths;
+
+interface Props { pageKey: string; lang: Lang }
+const { pageKey, lang } = Astro.props;
+
+const components: Record<string, any> = {
+  home: Home, lie: Lie, cost: Cost, collapse: Collapse,
+  shame: Shame, news: News, alts: Alternatives, resist: Resist, community: Community,
+};
+const Content = components[pageKey] ?? Home;
+const type = ['lie', 'cost', 'collapse'].includes(pageKey) ? 'article' : 'website';
+---
+
+<BaseLayout lang={lang} pageKey={pageKey} type={type}>
+  <Content lang={lang} />
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import Section from '../components/Section.astro';
+import CommunityCard from '../components/CommunityCard.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { localizePath } from '../i18n/utils';
+import { community, products } from '../data/community';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const C = {
+  pt: {
+    kicker: 'A Comunidade',
+    principlesTitle: 'Nossos princípios',
+    productsEyebrow: 'Vitrine', productsTitle: 'Produtos da comunidade',
+    joinTitle: 'Como participar',
+    joinA: 'Junte-se para criar, divulgar e integrar alternativas. Comece pelo', joinB: 'e siga o', joinC: 'Procurando o que construir? Veja as lacunas em', joinAlts: 'Alternativas',
+  },
+  en: {
+    kicker: 'The Community',
+    principlesTitle: 'Our principles',
+    productsEyebrow: 'Showcase', productsTitle: 'Community products',
+    joinTitle: 'How to take part',
+    joinA: 'Join to build, promote and integrate alternatives. Start on', joinB: 'and follow the', joinC: 'Looking for what to build? See the gaps in', joinAlts: 'Alternatives',
+  },
+  es: {
+    kicker: 'La Comunidad',
+    principlesTitle: 'Nuestros principios',
+    productsEyebrow: 'Vitrina', productsTitle: 'Productos de la comunidad',
+    joinTitle: 'Cómo participar',
+    joinA: 'Únete para crear, difundir e integrar alternativas. Empieza por', joinB: 'y sigue el', joinC: '¿Buscando qué construir? Mira las brechas en', joinAlts: 'Alternativas',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">Devs Against The Machine</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{community.aboutByLang[lang]}</p>
+</section>
+
+<Section title={C.principlesTitle}>
+  <ul class="grid gap-3 sm:grid-cols-2">
+    {community.principlesByLang[lang].map((p) => (
+      <li class="surface-card p-4 text-sm">{p}</li>
+    ))}
+  </ul>
+</Section>
+
+<Section title={C.productsTitle} eyebrow={C.productsEyebrow}>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {products.map((p) => <CommunityCard product={p} />)}
+  </div>
+</Section>
+
+<Section title={C.joinTitle}>
+  <p>
+    {C.joinA} <a class="link-inline" href="https://github.com/devs-against-the-machine" target="_blank" rel="noopener">GitHub</a>
+    {' '}{C.joinB} <a class="link-inline" href="https://www.instagram.com/devs_against_the_machine/" target="_blank" rel="me noopener">Instagram</a>.
+    {' '}{C.joinC} <a class="link-inline" href={localizePath('alts', lang)}>{C.joinAlts}</a>.
+  </p>
+</Section>
+
+<InstagramCTA lang={lang} />

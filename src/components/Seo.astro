@@ -1,0 +1,113 @@
+---
+import { altLinks } from '../i18n/utils';
+import { localeTag, pageMeta } from '../i18n/ui';
+import { defaultLang, type Lang } from '../data/nav';
+
+interface Props {
+  lang: Lang;
+  pageKey: string;
+  /** sobrescreve o título do pageMeta, se quiser */
+  title?: string;
+  description?: string;
+  /** 'website' (default) | 'article' */
+  type?: 'website' | 'article';
+  image?: string; // caminho absoluto a partir da raiz, ex.: /brand/hero.png
+}
+
+const { lang, pageKey, title, description, type = 'website', image = '/og/cover.png' } = Astro.props;
+
+const meta = pageMeta[lang][pageKey] ?? pageMeta[defaultLang][pageKey];
+const pageTitle = title ?? meta.title;
+const pageDesc = description ?? meta.description;
+
+const site = Astro.site ?? new URL('https://devs-against-the-machine.github.io');
+const canonical = new URL(Astro.url.pathname, site).href;
+const ogImage = new URL(image, site).href;
+
+const alternates = altLinks(pageKey).map(({ lang: l, path }) => ({
+  hreflang: localeTag[l],
+  href: new URL(path, site).href,
+}));
+const xDefault = new URL(altLinks(pageKey).find((a) => a.lang === defaultLang)!.path, site).href;
+
+const orgDescription =
+  'Comunidade de desenvolvedores inspirada no Anonymous que cria alternativas aos produtos das Big Techs para quebrar a hegemonia dessas empresas na TI — ajudando seus membros, divulgando os produtos da comunidade, facilitando integrações entre eles e impulsionando as aplicações.';
+
+const organization = {
+  '@type': 'Organization',
+  '@id': site.href + '#org',
+  name: 'Devs Against The Machine',
+  alternateName: 'DATM',
+  url: site.href,
+  logo: new URL('/icons/icon-512.png', site).href,
+  description: orgDescription,
+  sameAs: [
+    'https://www.instagram.com/devs_against_the_machine/',
+    'https://www.instagram.com/paradoxicalpatterns/',
+    'https://github.com/devs-against-the-machine',
+  ],
+};
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    organization,
+    type === 'article'
+      ? {
+          '@type': 'Article',
+          headline: pageTitle,
+          description: pageDesc,
+          inLanguage: localeTag[lang],
+          url: canonical,
+          image: ogImage,
+          author: { '@id': site.href + '#org' },
+          publisher: { '@id': site.href + '#org' },
+          about: ['Inteligência Artificial', 'Big Tech', 'Trabalho e automação'],
+        }
+      : {
+          '@type': 'WebSite',
+          name: 'Devs Against The Machine',
+          url: site.href,
+          inLanguage: localeTag[lang],
+          publisher: { '@id': site.href + '#org' },
+        },
+  ],
+};
+---
+
+<!-- Primary -->
+<title>{pageTitle}</title>
+<meta name="description" content={pageDesc} />
+<meta name="author" content="Devs Against The Machine" />
+<link rel="canonical" href={canonical} />
+
+<!-- hreflang -->
+{alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+<link rel="alternate" hreflang="x-default" href={xDefault} />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="Devs Against The Machine" />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={pageDesc} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={pageTitle} />
+<meta property="og:locale" content={localeTag[lang].replace('-', '_')} />
+{altLinks(pageKey).filter((a) => a.lang !== lang).map((a) => (
+  <meta property="og:locale:alternate" content={localeTag[a.lang].replace('-', '_')} />
+))}
+<meta property="article:publisher" content="https://www.instagram.com/devs_against_the_machine/" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={pageDesc} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={pageTitle} />
+
+<meta name="robots" content="index,follow" />
+
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} is:inline />

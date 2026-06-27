@@ -1,0 +1,19 @@
+---
+// Raiz → idioma padrão. Build estático: usa meta-refresh + canonical.
+const target = '/pt/';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <link rel="canonical" href={target} />
+    <meta name="robots" content="noindex,follow" />
+    <title>Devs Against The Machine</title>
+  </head>
+  <body>
+    <p>Redirecionando… <a href={target}>Devs Against The Machine</a></p>
+    <script is:inline>window.location.replace('/pt/');</script>
+  </body>
+</html>

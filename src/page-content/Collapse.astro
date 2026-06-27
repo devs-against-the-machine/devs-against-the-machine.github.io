@@ -1,0 +1,85 @@
+---
+import Section from '../components/Section.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { localizePath } from '../i18n/utils';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const C = {
+  pt: {
+    kicker: 'O Desastre Anunciado', h1: 'Substituir pessoas tem um efeito dominó',
+    lead: 'Aqui a tese se fecha: cada suposto "pró" da IA é anulado pelo dano que vem junto.',
+    dominoTitle: 'O dominó',
+    items: [
+      { h: 'Substituição de pessoas', p: 'A meta declarada é cortar pessoas, não ampliar capacidade. Sem plano de transição, o trabalhador vira linha de custo a eliminar.' },
+      { h: 'Perda de poder de compra', p: 'Menos empregos e salários pressionados = menos gente consumindo. Ao demitir em massa, as empresas serram o próprio galho.' },
+      { h: 'Desigualdade', p: 'Ganhos concentrados em acionistas; perdas socializadas nos trabalhadores. Poder concentrado em poucas empresas donas da infraestrutura.' },
+      { h: 'Emburrecimento', p: 'Terceirizar pensamento atrofia habilidades (deskilling) e o senso crítico — e a máquina erra.' },
+    ],
+    proEyebrow: 'No fim, só sobram os contras', proTitle: 'Os prós suprimidos pelos contras',
+    proText: 'Já há sinais do tombo: 55% dos executivos se arrependeram de demitir por IA e 29% já recontrataram; 73% dos que cortaram por IA não saíram financeiramente à frente. Veja os casos nas',
+    proNews: 'Notícias',
+    proOut: 'A saída é coletiva:', proAlts: 'Alternativas', proResist: 'Como Resistir', proComm: 'A Comunidade',
+  },
+  en: {
+    kicker: 'The Coming Collapse', h1: 'Replacing people has a domino effect',
+    lead: 'Here the thesis closes: each supposed "pro" of AI is canceled by the harm that comes with it.',
+    dominoTitle: 'The domino',
+    items: [
+      { h: 'Replacing people', p: 'The stated goal is to cut people, not expand capacity. With no transition plan, the worker becomes a cost line to eliminate.' },
+      { h: 'Loss of purchasing power', p: 'Fewer jobs and squeezed wages = fewer people consuming. By laying off en masse, companies saw off their own branch.' },
+      { h: 'Inequality', p: 'Gains concentrated in shareholders; losses socialized onto workers. Power concentrated in a few companies that own the infrastructure.' },
+      { h: 'Dumbing down', p: 'Outsourcing thinking atrophies skills (deskilling) and critical sense — and the machine gets it wrong.' },
+    ],
+    proEyebrow: 'In the end, only the cons remain', proTitle: 'The pros suppressed by the cons',
+    proText: 'There are already signs of the fall: 55% of executives regret laying off for AI and 29% already rehired; 73% of those who cut for AI did not come out ahead financially. See the cases in the',
+    proNews: 'News',
+    proOut: 'The way out is collective:', proAlts: 'Alternatives', proResist: 'How to Resist', proComm: 'The Community',
+  },
+  es: {
+    kicker: 'El Desastre Anunciado', h1: 'Sustituir personas tiene un efecto dominó',
+    lead: 'Aquí la tesis se cierra: cada supuesto "pro" de la IA es anulado por el daño que viene con él.',
+    dominoTitle: 'El dominó',
+    items: [
+      { h: 'Sustitución de personas', p: 'La meta declarada es recortar personas, no ampliar capacidad. Sin plan de transición, el trabajador se vuelve una línea de costo a eliminar.' },
+      { h: 'Pérdida de poder de compra', p: 'Menos empleos y salarios presionados = menos gente consumiendo. Al despedir en masa, las empresas cortan la rama donde se sientan.' },
+      { h: 'Desigualdad', p: 'Ganancias concentradas en accionistas; pérdidas socializadas en los trabajadores. Poder concentrado en pocas empresas dueñas de la infraestructura.' },
+      { h: 'Embrutecimiento', p: 'Tercerizar el pensamiento atrofia habilidades (deskilling) y el sentido crítico — y la máquina se equivoca.' },
+    ],
+    proEyebrow: 'Al final, solo quedan los contras', proTitle: 'Los pros suprimidos por los contras',
+    proText: 'Ya hay señales de la caída: el 55% de los ejecutivos se arrepintió de despedir por IA y el 29% ya recontrató; el 73% de los que recortaron por IA no salió ganando. Mira los casos en',
+    proNews: 'Noticias',
+    proOut: 'La salida es colectiva:', proAlts: 'Alternativas', proResist: 'Cómo Resistir', proComm: 'La Comunidad',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.lead}</p>
+</section>
+
+<Section title={C.dominoTitle}>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {C.items.map((it) => (
+      <div class="surface-card p-5">
+        <h3 class="text-lg">{it.h}</h3>
+        <p class="mt-2 text-sm text-text/90">{it.p}</p>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<Section title={C.proTitle} eyebrow={C.proEyebrow}>
+  <p>{C.proText} <a class="link-inline" href={localizePath('news', lang)}>{C.proNews}</a>.</p>
+  <p>
+    {C.proOut} <a class="link-inline" href={localizePath('alts', lang)}>{C.proAlts}</a>,
+    <a class="link-inline" href={localizePath('resist', lang)}>{C.proResist}</a> &
+    <a class="link-inline" href={localizePath('community', lang)}>{C.proComm}</a>.
+  </p>
+</Section>
+
+<InstagramCTA lang={lang} />

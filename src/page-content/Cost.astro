@@ -1,0 +1,99 @@
+---
+import Section from '../components/Section.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { localizePath } from '../i18n/utils';
+import { facts } from '../data/facts';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const env = facts.filter((f) => f.topic === 'environment');
+const labor = facts.filter((f) => f.topic === 'labor');
+
+const C = {
+  pt: {
+    kicker: 'O Custo Oculto', h1: 'Quem e o que pagam a conta',
+    lead: 'A "mágica" da IA tem um custo bem concreto — em pessoas e em planeta — que o marketing esconde.',
+    laborEyebrow: 'O humano dentro da máquina', laborTitle: 'Mão de obra análoga à escravidão',
+    laborText: 'Rotuladores e moderadores no Sul Global recebem centavos por tarefa, expostos a conteúdo traumático, sem direitos. A IA depende dessa mão de obra invisível e precarizada.',
+    dataTitle: 'Dados roubados',
+    dataText: 'Obras, código, textos e imagens usados no treino sem consentimento, crédito ou licença — com processos em curso de artistas, autores, jornais e desenvolvedores.',
+    envTitle: 'Destruição da natureza e dos recursos do seu PC',
+    envText: 'Além de energia e água, a corrida por GPUs, memória (RAM/HBM) e armazenamento encarece e escasseia componentes para o consumidor comum — o computador pessoal fica mais caro e difícil de manter. Some-se a isso o lixo eletrônico e o greenwashing.',
+    powTitle: 'Monopólio, vigilância e poder',
+    powText: 'O modelo de negócio extrai e monetiza comportamento, impõe lock-in e formatos fechados, e faz lobby para escrever as próprias regras. A consequência humana está em',
+    powMid: 'a saída, em', powCollapse: 'O Desastre Anunciado', powAlts: 'Alternativas',
+  },
+  en: {
+    kicker: 'The Hidden Cost', h1: 'Who and what pay the bill',
+    lead: 'The "magic" of AI has a very concrete cost — in people and in planet — that marketing hides.',
+    laborEyebrow: 'The human inside the machine', laborTitle: 'Slave-like labor',
+    laborText: 'Labelers and moderators in the Global South earn cents per task, exposed to traumatic content, with no rights. AI depends on this invisible, precarious workforce.',
+    dataTitle: 'Stolen data',
+    dataText: 'Artworks, code, texts and images used in training without consent, credit or license — with ongoing lawsuits from artists, authors, newspapers and developers.',
+    envTitle: 'Destroying nature and your PC’s resources',
+    envText: 'Beyond energy and water, the race for GPUs, memory (RAM/HBM) and storage makes consumer components pricier and scarcer — the personal computer becomes more expensive and harder to maintain. Add e-waste and greenwashing.',
+    powTitle: 'Monopoly, surveillance and power',
+    powText: 'The business model extracts and monetizes behavior, imposes lock-in and closed formats, and lobbies to write its own rules. The human consequence is in',
+    powMid: 'the way out is in', powCollapse: 'The Coming Collapse', powAlts: 'Alternatives',
+  },
+  es: {
+    kicker: 'El Costo Oculto', h1: 'Quién y qué pagan la cuenta',
+    lead: 'La "magia" de la IA tiene un costo muy concreto — en personas y en planeta — que el marketing esconde.',
+    laborEyebrow: 'El humano dentro de la máquina', laborTitle: 'Mano de obra análoga a la esclavitud',
+    laborText: 'Etiquetadores y moderadores en el Sur Global ganan centavos por tarea, expuestos a contenido traumático, sin derechos. La IA depende de esa mano de obra invisible y precarizada.',
+    dataTitle: 'Datos robados',
+    dataText: 'Obras, código, textos e imágenes usados en el entrenamiento sin consentimiento, crédito ni licencia — con demandas en curso de artistas, autores, periódicos y desarrolladores.',
+    envTitle: 'Destrucción de la naturaleza y de los recursos de tu PC',
+    envText: 'Además de energía y agua, la carrera por GPUs, memoria (RAM/HBM) y almacenamiento encarece y escasea los componentes para el consumidor común — el computador personal se vuelve más caro y difícil de mantener. Súmese la basura electrónica y el greenwashing.',
+    powTitle: 'Monopolio, vigilancia y poder',
+    powText: 'El modelo de negocio extrae y monetiza el comportamiento, impone lock-in y formatos cerrados, y hace lobby para escribir sus propias reglas. La consecuencia humana está en',
+    powMid: 'la salida, en', powCollapse: 'El Desastre Anunciado', powAlts: 'Alternativas',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.lead}</p>
+</section>
+
+<Section title={C.laborTitle} eyebrow={C.laborEyebrow}>
+  <p>{C.laborText}</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {labor.map((f) => (
+      <div class="surface-card p-5">
+        <p class="font-display text-3xl font-bold text-primary">{f.value}</p>
+        <p class="mt-1 text-sm text-text/90">{f.label[lang]}</p>
+        <a class="link-inline mt-2 inline-block text-xs" href={f.source.url} target="_blank" rel="noopener">{f.source.outlet} ↗</a>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<Section title={C.dataTitle}>
+  <p>{C.dataText}</p>
+</Section>
+
+<Section title={C.envTitle}>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {env.map((f) => (
+      <div class="surface-card p-5">
+        <p class="font-display text-3xl font-bold text-secondary">{f.value}</p>
+        <p class="mt-1 text-sm text-text/90">{f.label[lang]}</p>
+        <a class="link-inline mt-2 inline-block text-xs" href={f.source.url} target="_blank" rel="noopener">{f.source.outlet} ↗</a>
+      </div>
+    ))}
+  </div>
+  <p>{C.envText}</p>
+</Section>
+
+<Section title={C.powTitle}>
+  <p>
+    {C.powText} <a class="link-inline" href={localizePath('collapse', lang)}>{C.powCollapse}</a>;
+    {' '}{C.powMid} <a class="link-inline" href={localizePath('alts', lang)}>{C.powAlts}</a>.
+  </p>
+</Section>
+
+<InstagramCTA lang={lang} />

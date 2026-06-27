@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680" font-family="'Space Grotesk','Inter',sans-serif" role="img" aria-labelledby="title desc">
+  <title id="title">O ciclo do dinheiro da IA</title>
+  <desc id="desc">Diagrama do financiamento circular entre Nvidia, OpenAI, Oracle e CoreWeave: o dinheiro gira entre as mesmas empresas, inflando a demanda aparente e mascarando perdas bilionárias.</desc>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0AFF9D"/>
+    </marker>
+    <style>
+      .bg     { fill:#0A0A0F; }
+      .box    { fill:#13131A; stroke:#1E1E2E; stroke-width:2; rx:10; }
+      .hub    { fill:#13131A; stroke:#FF2D55; stroke-width:2; rx:10; }
+      .name   { fill:#F0F0F0; font-weight:700; font-size:20px; }
+      .sub    { fill:#6B7280; font-size:12px; }
+      .flow   { stroke:#0AFF9D; stroke-width:2.5; fill:none; }
+      .label  { fill:#F0F0F0; font-size:13px; }
+      .labelbg{ fill:#0A0A0F; opacity:0.85; }
+      .h1     { fill:#FF2D55; font-weight:700; font-size:24px; }
+      .note   { fill:#FFB800; font-size:13px; }
+      .foot   { fill:#6B7280; font-size:12px; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="960" height="680"/>
+  <text class="h1" x="40" y="48">O ciclo do dinheiro da IA</text>
+  <text class="sub" x="40" y="72" font-size="14">O dinheiro gira entre as mesmas empresas — inflando a demanda e mascarando perdas bilionárias.</text>
+
+  <!-- ARROWS (drawn first, boxes on top) -->
+  <!-- Nvidia -> OpenAI (right side) -->
+  <path class="flow" marker-end="url(#arrow)" d="M555,150 Q760,250 745,430"/>
+  <!-- OpenAI -> Oracle (bottom) -->
+  <path class="flow" marker-end="url(#arrow)" d="M690,505 Q480,575 295,505"/>
+  <!-- Oracle -> Nvidia (left side) -->
+  <path class="flow" marker-end="url(#arrow)" d="M210,430 Q200,250 405,150"/>
+  <!-- Nvidia -> CoreWeave (center down) -->
+  <path class="flow" marker-end="url(#arrow)" d="M480,165 L480,300"/>
+  <!-- CoreWeave -> OpenAI -->
+  <path class="flow" marker-end="url(#arrow)" d="M560,345 Q660,400 700,440"/>
+
+  <!-- EDGE LABELS -->
+  <g text-anchor="middle">
+    <rect class="labelbg" x="640" y="262" width="210" height="20"/>
+    <text class="label" x="745" y="277">investe até US$ 100 bi → OpenAI</text>
+
+    <rect class="labelbg" x="390" y="566" width="200" height="20"/>
+    <text class="label" x="490" y="581">contrato de nuvem ~US$ 300 bi</text>
+
+    <rect class="labelbg" x="105" y="262" width="170" height="20"/>
+    <text class="label" x="190" y="277">compra chips Nvidia</text>
+
+    <rect class="labelbg" x="495" y="232" width="150" height="20"/>
+    <text class="label" x="570" y="247">7% de participação</text>
+
+    <rect class="labelbg" x="560" y="372" width="190" height="20"/>
+    <text class="label" x="655" y="387">nuvem de GPUs ~US$ 22 bi</text>
+  </g>
+
+  <!-- NODES -->
+  <!-- Nvidia -->
+  <rect class="hub" x="380" y="110" width="200" height="56" rx="10"/>
+  <text class="name" x="480" y="138" text-anchor="middle">NVIDIA</text>
+  <text class="sub"  x="480" y="156" text-anchor="middle">vende os chips a todos</text>
+
+  <!-- OpenAI -->
+  <rect class="box" x="640" y="440" width="200" height="56" rx="10"/>
+  <text class="name" x="740" y="468" text-anchor="middle">OpenAI</text>
+  <text class="sub"  x="740" y="486" text-anchor="middle">compra computação</text>
+
+  <!-- Oracle -->
+  <rect class="box" x="120" y="440" width="200" height="56" rx="10"/>
+  <text class="name" x="220" y="468" text-anchor="middle">Oracle</text>
+  <text class="sub"  x="220" y="486" text-anchor="middle">revende nuvem</text>
+
+  <!-- CoreWeave -->
+  <rect class="box" x="380" y="300" width="200" height="50" rx="10"/>
+  <text class="name" x="480" y="325" text-anchor="middle" font-size="18">CoreWeave</text>
+  <text class="sub"  x="480" y="342" text-anchor="middle">aluga GPUs Nvidia</text>
+
+  <!-- side deals -->
+  <text class="note" x="40" y="628">+ AMD: warrants de 160 mi de ações para a OpenAI, que se compromete a comprar 6 GW de chips AMD.</text>
+  <text class="note" x="40" y="648">+ Microsoft: investiu na OpenAI; a OpenAI lhe pagou ~US$ 17 bi em 2025. Combinados, os acordos da OpenAI podem passar de US$ 1 trilhão.</text>
+  <text class="foot" x="40" y="672">Fontes: Bloomberg, The Register, NBC News, Morningstar (2025–2026). Verificar valores antes de publicar. Ver docs/REFERENCES.md.</text>
+</svg>

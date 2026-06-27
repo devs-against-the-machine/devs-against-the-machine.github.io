@@ -1,0 +1,24 @@
+---
+import { formatLayoffs, type Company } from '../data/companies';
+interface Props { company: Company }
+const { company } = Astro.props;
+---
+
+<article class="surface-card flex flex-col gap-3 p-5">
+  <div class="flex items-baseline justify-between gap-3">
+    <h3 class="text-lg">{company.name}</h3>
+    <span class="font-mono text-xs text-muted">{company.year}</span>
+  </div>
+  <div class="flex items-end gap-2">
+    <span class="font-display text-3xl font-bold text-primary">{formatLayoffs(company.layoffs)}</span>
+    <span class="pb-1 text-xs text-muted">
+      demitidos{company.layoffPercent ? ` · ${company.layoffPercent}%` : ''}
+    </span>
+  </div>
+  <p class="text-sm text-text/90">{company.reason}</p>
+  <div class="mt-auto flex flex-wrap gap-2 pt-2">
+    <span class="tag-chip">{company.sector}</span>
+    <span class="tag-chip">{company.aiProduct}</span>
+  </div>
+  <p class="font-mono text-[11px] text-muted">Fonte: {company.source}</p>
+</article>

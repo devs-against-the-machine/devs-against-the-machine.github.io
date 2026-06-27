@@ -1,0 +1,125 @@
+---
+import Section from '../components/Section.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { localizePath } from '../i18n/utils';
+import { facts } from '../data/facts';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const bubble = facts.filter((f) => f.topic === 'bubble');
+
+const C = {
+  pt: {
+    kicker: 'A Grande Mentira da IA', h1: 'A IA não pensa — e pode ser uma bolha',
+    lead: 'O marketing vende "inteligência". A realidade técnica e financeira é bem menos mágica.',
+    limTitle: 'Limitações técnicas',
+    lim: [
+      ['Preditor de texto:', 'LLMs estimam a próxima palavra; não raciocinam nem compreendem.'],
+      ['Alucinações:', 'inventam fatos com confiança — não há "verdade" no modelo.'],
+      ['Sem mundo real:', 'falham em consistência, tarefas longas e novidade fora do treino.'],
+      ['Colapso de modelo:', 'treinar IA com saída de IA degrada a qualidade.'],
+      ['Dependência humana:', 'sem trabalho humano novo, o teto é o passado.'],
+    ],
+    seeNews: 'ver Notícias',
+    bubTitle: 'A bolha especulativa',
+    bubText: 'Centenas de bilhões em data centers e GPUs, sem receita proporcional. Quando estourar, o tombo respinga em bolsas, fundos de pensão e empregos muito além da tecnologia.',
+    cycEyebrow: 'Como mascaram as perdas', cycTitle: 'O ciclo do dinheiro',
+    cycText: 'O mesmo dinheiro gira entre poucas empresas, inflando a demanda aparente e escondendo perdas bilionárias. Os acordos da OpenAI (Nvidia, AMD, Oracle) podem passar de US$ 1 trilhão.',
+    cycCaption: 'Fontes: Bloomberg, The Register, NBC News, Morningstar (2025–2026).',
+    cycAlt: 'Diagrama do financiamento circular entre Nvidia, OpenAI, Oracle e CoreWeave',
+    feedTitle: 'Como as big techs alimentam a bolha',
+    feedText: 'Marketing de medo e FOMO, benchmarks selecionados, IA washing, subsídio de preços para travar a concorrência, lobby e captura regulatória — e demissões anunciadas como "eficiência de IA" para agradar acionistas.',
+    feedShame: 'Quadro da Vergonha', feedCost: 'Custo Oculto', feedAnd: 'e no',
+  },
+  en: {
+    kicker: 'The Great AI Lie', h1: 'AI does not think — and it may be a bubble',
+    lead: 'Marketing sells "intelligence." The technical and financial reality is far less magical.',
+    limTitle: 'Technical limitations',
+    lim: [
+      ['Text predictor:', 'LLMs estimate the next word; they do not reason or understand.'],
+      ['Hallucinations:', 'they invent facts with confidence — there is no "truth" in the model.'],
+      ['No real world:', 'they fail at consistency, long tasks and novelty outside training.'],
+      ['Model collapse:', 'training AI on AI output degrades quality.'],
+      ['Human dependence:', 'without new human work, the ceiling is the past.'],
+    ],
+    seeNews: 'see News',
+    bubTitle: 'The speculative bubble',
+    bubText: 'Hundreds of billions in data centers and GPUs, with no matching revenue. When it pops, the fall hits stock markets, pension funds and jobs far beyond tech.',
+    cycEyebrow: 'How they mask the losses', cycTitle: 'The money loop',
+    cycText: 'The same money circulates among a few companies, inflating apparent demand and hiding billion-dollar losses. OpenAI’s deals (Nvidia, AMD, Oracle) could exceed $1 trillion.',
+    cycCaption: 'Sources: Bloomberg, The Register, NBC News, Morningstar (2025–2026).',
+    cycAlt: 'Diagram of the circular financing between Nvidia, OpenAI, Oracle and CoreWeave',
+    feedTitle: 'How big tech feeds the bubble',
+    feedText: 'Fear and FOMO marketing, cherry-picked benchmarks, AI washing, price subsidies to kill competition, lobbying and regulatory capture — and layoffs announced as "AI efficiency" to please shareholders.',
+    feedShame: 'Wall of Shame', feedCost: 'Hidden Cost', feedAnd: 'and the',
+  },
+  es: {
+    kicker: 'La Gran Mentira de la IA', h1: 'La IA no piensa — y puede ser una burbuja',
+    lead: 'El marketing vende "inteligencia". La realidad técnica y financiera es mucho menos mágica.',
+    limTitle: 'Limitaciones técnicas',
+    lim: [
+      ['Predictor de texto:', 'los LLM estiman la próxima palabra; no razonan ni comprenden.'],
+      ['Alucinaciones:', 'inventan hechos con confianza — no hay "verdad" en el modelo.'],
+      ['Sin mundo real:', 'fallan en consistencia, tareas largas y novedad fuera del entrenamiento.'],
+      ['Colapso de modelo:', 'entrenar IA con salida de IA degrada la calidad.'],
+      ['Dependencia humana:', 'sin trabajo humano nuevo, el techo es el pasado.'],
+    ],
+    seeNews: 'ver Noticias',
+    bubTitle: 'La burbuja especulativa',
+    bubText: 'Cientos de miles de millones en data centers y GPUs, sin ingresos proporcionales. Cuando estalle, el golpe alcanza bolsas, fondos de pensión y empleos mucho más allá de la tecnología.',
+    cycEyebrow: 'Cómo enmascaran las pérdidas', cycTitle: 'El ciclo del dinero',
+    cycText: 'El mismo dinero circula entre pocas empresas, inflando la demanda aparente y ocultando pérdidas millonarias. Los acuerdos de OpenAI (Nvidia, AMD, Oracle) podrían superar US$ 1 billón.',
+    cycCaption: 'Fuentes: Bloomberg, The Register, NBC News, Morningstar (2025–2026).',
+    cycAlt: 'Diagrama del financiamiento circular entre Nvidia, OpenAI, Oracle y CoreWeave',
+    feedTitle: 'Cómo las big tech alimentan la burbuja',
+    feedText: 'Marketing de miedo y FOMO, benchmarks seleccionados, AI washing, subsidio de precios para frenar a la competencia, lobby y captura regulatoria — y despidos anunciados como "eficiencia de IA" para agradar a los accionistas.',
+    feedShame: 'Muro de la Vergüenza', feedCost: 'Costo Oculto', feedAnd: 'y en el',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.lead}</p>
+</section>
+
+<Section title={C.limTitle}>
+  <ul class="list-disc space-y-2 pl-5 marker:text-brand">
+    {C.lim.map(([b, rest]) => <li><strong>{b}</strong> {rest}</li>)}
+  </ul>
+  <p class="text-sm text-muted">
+    (<a class="link-inline" href={localizePath('news', lang)}>{C.seeNews}</a>)
+  </p>
+</Section>
+
+<Section title={C.bubTitle}>
+  <p>{C.bubText}</p>
+  <div class="grid gap-4 sm:grid-cols-2">
+    {bubble.map((f) => (
+      <div class="surface-card p-5">
+        <p class="font-display text-3xl font-bold text-primary">{f.value}</p>
+        <p class="mt-1 text-sm text-text/90">{f.label[lang]}</p>
+        <a class="link-inline mt-2 inline-block text-xs" href={f.source.url} target="_blank" rel="noopener">{f.source.outlet} ↗</a>
+      </div>
+    ))}
+  </div>
+</Section>
+
+<Section title={C.cycTitle} eyebrow={C.cycEyebrow}>
+  <p>{C.cycText}</p>
+  <figure class="surface-card p-4">
+    <img src="/diagrams/ciclo-do-dinheiro.svg" alt={C.cycAlt} width="960" height="680" class="w-full" loading="lazy" />
+    <figcaption class="mt-2 text-xs text-muted">{C.cycCaption}</figcaption>
+  </figure>
+</Section>
+
+<Section title={C.feedTitle}>
+  <p>
+    {C.feedText} — <a class="link-inline" href={localizePath('shame', lang)}>{C.feedShame}</a>
+    {' '}{C.feedAnd} <a class="link-inline" href={localizePath('cost', lang)}>{C.feedCost}</a>.
+  </p>
+</Section>
+
+<InstagramCTA lang={lang} />

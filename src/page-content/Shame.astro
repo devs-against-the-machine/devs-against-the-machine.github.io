@@ -1,0 +1,50 @@
+---
+import Section from '../components/Section.astro';
+import ShameCard from '../components/ShameCard.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { localizePath } from '../i18n/utils';
+import { companies, totalLayoffs, formatLayoffs } from '../data/companies';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const sorted = [...companies].sort((a, b) => b.year - a.year || b.layoffs - a.layoffs);
+const n = formatLayoffs(totalLayoffs);
+
+const C = {
+  pt: {
+    kicker: 'Quadro da Vergonha', h1: 'Empresas que demitiram por IA',
+    leadA: 'Registro público, com fontes. Já são', leadB: 'demissões catalogadas. As novas saem primeiro no Instagram — siga para acompanhar e saber como agir.',
+    contribA: 'Quer adicionar um caso? Abra uma issue/PR no', contribB: '— sempre com fonte. Veja também', news: 'Notícias',
+  },
+  en: {
+    kicker: 'Wall of Shame', h1: 'Companies that laid off for AI',
+    leadA: 'A public record, with sources. Already', leadB: 'layoffs catalogued. The new ones drop first on Instagram — follow to keep up and learn how to act.',
+    contribA: 'Want to add a case? Open an issue/PR on', contribB: '— always with a source. See also', news: 'News',
+  },
+  es: {
+    kicker: 'Muro de la Vergüenza', h1: 'Empresas que despidieron por IA',
+    leadA: 'Registro público, con fuentes. Ya son', leadB: 'despidos catalogados. Los nuevos salen primero en Instagram — sigue para acompañar y saber cómo actuar.',
+    contribA: '¿Quieres agregar un caso? Abre un issue/PR en', contribB: '— siempre con fuente. Mira también', news: 'Noticias',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.leadA} <strong>{n}</strong> {C.leadB}</p>
+</section>
+
+<Section>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {sorted.map((c) => <ShameCard company={c} />)}
+  </div>
+  <p class="text-sm text-muted">
+    {C.contribA}
+    <a class="link-inline" href="https://github.com/devs-against-the-machine" target="_blank" rel="noopener">GitHub</a>
+    {C.contribB} <a class="link-inline" href={localizePath('news', lang)}>{C.news}</a>.
+  </p>
+</Section>
+
+<InstagramCTA lang={lang} />

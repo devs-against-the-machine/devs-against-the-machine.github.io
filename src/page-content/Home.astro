@@ -1,0 +1,136 @@
+---
+import Section from '../components/Section.astro';
+import Card from '../components/Card.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { useTranslations, localizePath } from '../i18n/utils';
+import { totalLayoffs, companies, formatLayoffs } from '../data/companies';
+import { community } from '../data/community';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const C = {
+  pt: {
+    kicker: 'Devs Against The Machine',
+    titleA: 'A IA foi vendida como progresso.',
+    titleB: 'No fim, só sobram os contras.',
+    lead: 'Eles levaram nossos empregos para que os acionistas levassem nosso futuro. Este site documenta — com fontes — a mentira, o custo humano e ambiental, e mostra como resistir.',
+    ctaLie: 'Entenda a mentira', ctaCost: 'Veja o custo oculto',
+    teseEyebrow: 'A tese', teseTitle: 'Quatro verdades que o marketing esconde',
+    pillars: [
+      { eyebrow: 'Escravidão moderna', title: 'O humano dentro da máquina', body: 'Mão de obra análoga à escravidão em países pobres treina e modera os modelos.', key: 'cost' },
+      { eyebrow: 'A bolha', title: 'Um castelo de cartas', body: 'Financiamento circular e perdas bilionárias mascaram uma bolha que pode arrastar a economia.', key: 'lie' },
+      { eyebrow: 'Natureza', title: 'Energia, água e seu PC', body: 'Data centers drenam energia e água — e a corrida por GPUs/RAM encarece o computador pessoal.', key: 'cost' },
+      { eyebrow: 'Substituição', title: 'Tirar pessoas do jogo', body: 'Demitir reduz o poder de compra, aprofunda a desigualdade e emburrece. No fim, só sobram os contras.', key: 'collapse' },
+    ],
+    commEyebrow: 'A Comunidade', commTitle: 'Não há boa alternativa? A gente constrói.', commCta: 'Conheça a comunidade',
+    numbersEyebrow: 'O placar', numbersTitle: 'O que já está documentado',
+    nLayoffs: 'demissões catalogadas no Quadro da Vergonha', nCompanies: 'empresas registradas, com fonte', nRegret: 'dos executivos se arrependeram de demitir por IA',
+    frontsEyebrow: 'Por onde começar', frontsTitle: 'As frentes da resistência',
+    fronts: { lie: 'Limitações técnicas e a bolha especulativa.', cost: 'Trabalho explorado, dados roubados e natureza destruída.', collapse: 'Empregos, poder de compra, desigualdade e emburrecimento.', shame: 'Empresas que demitiram por IA, com fontes.', news: 'O lado negativo da corrida da IA, atualizado.', alts: 'Alternativas soberanas, locais e livres — e IA local.', resist: 'Proteja sua mente, seus dados e organize-se.', community: 'A comunidade que cria e integra alternativas.' },
+  },
+  en: {
+    kicker: 'Devs Against The Machine',
+    titleA: 'AI was sold as progress.',
+    titleB: 'In the end, only the cons remain.',
+    lead: 'They took our jobs so the shareholders could take our future. This site documents — with sources — the lie, the human and environmental cost, and shows how to resist.',
+    ctaLie: 'Understand the lie', ctaCost: 'See the hidden cost',
+    teseEyebrow: 'The thesis', teseTitle: 'Four truths the marketing hides',
+    pillars: [
+      { eyebrow: 'Modern slavery', title: 'The human inside the machine', body: 'Slave-like labor in poor countries trains and moderates the models.', key: 'cost' },
+      { eyebrow: 'The bubble', title: 'A house of cards', body: 'Circular financing and billion-dollar losses mask a bubble that could drag down the economy.', key: 'lie' },
+      { eyebrow: 'Nature', title: 'Energy, water and your PC', body: 'Data centers drain energy and water — and the race for GPUs/RAM makes the personal computer pricier.', key: 'cost' },
+      { eyebrow: 'Replacement', title: 'Taking people out of the game', body: 'Layoffs erode purchasing power, deepen inequality and dumb us down. In the end, only the cons remain.', key: 'collapse' },
+    ],
+    commEyebrow: 'The Community', commTitle: 'No good alternative? We build it.', commCta: 'Meet the community',
+    numbersEyebrow: 'The scoreboard', numbersTitle: 'What is already documented',
+    nLayoffs: 'layoffs catalogued in the Wall of Shame', nCompanies: 'companies on record, with sources', nRegret: 'of executives regret laying off for AI',
+    frontsEyebrow: 'Where to start', frontsTitle: 'The fronts of resistance',
+    fronts: { lie: 'Technical limits and the speculative bubble.', cost: 'Exploited labor, stolen data and a wrecked planet.', collapse: 'Jobs, purchasing power, inequality and dumbing down.', shame: 'Companies that laid off for AI, with sources.', news: 'The dark side of the AI race, kept up to date.', alts: 'Sovereign, local and free alternatives — and local AI.', resist: 'Protect your mind, your data and organize.', community: 'The community that builds and integrates alternatives.' },
+  },
+  es: {
+    kicker: 'Devs Against The Machine',
+    titleA: 'La IA se vendió como progreso.',
+    titleB: 'Al final, solo quedan los contras.',
+    lead: 'Se llevaron nuestros empleos para que los accionistas se llevaran nuestro futuro. Este sitio documenta — con fuentes — la mentira, el costo humano y ambiental, y muestra cómo resistir.',
+    ctaLie: 'Entiende la mentira', ctaCost: 'Mira el costo oculto',
+    teseEyebrow: 'La tesis', teseTitle: 'Cuatro verdades que el marketing esconde',
+    pillars: [
+      { eyebrow: 'Esclavitud moderna', title: 'El humano dentro de la máquina', body: 'Mano de obra análoga a la esclavitud en países pobres entrena y modera los modelos.', key: 'cost' },
+      { eyebrow: 'La burbuja', title: 'Un castillo de naipes', body: 'El financiamiento circular y las pérdidas millonarias enmascaran una burbuja que puede arrastrar la economía.', key: 'lie' },
+      { eyebrow: 'Naturaleza', title: 'Energía, agua y tu PC', body: 'Los data centers drenan energía y agua — y la carrera por GPUs/RAM encarece el computador personal.', key: 'cost' },
+      { eyebrow: 'Sustitución', title: 'Sacar personas del juego', body: 'Despedir reduce el poder de compra, profundiza la desigualdad y embrutece. Al final, solo quedan los contras.', key: 'collapse' },
+    ],
+    commEyebrow: 'La Comunidad', commTitle: '¿No hay buena alternativa? La construimos.', commCta: 'Conoce la comunidad',
+    numbersEyebrow: 'El marcador', numbersTitle: 'Lo que ya está documentado',
+    nLayoffs: 'despidos catalogados en el Muro de la Vergüenza', nCompanies: 'empresas registradas, con fuente', nRegret: 'de los ejecutivos se arrepintió de despedir por IA',
+    frontsEyebrow: 'Por dónde empezar', frontsTitle: 'Los frentes de la resistencia',
+    fronts: { lie: 'Límites técnicos y la burbuja especulativa.', cost: 'Trabajo explotado, datos robados y naturaleza destruida.', collapse: 'Empleos, poder de compra, desigualdad y embrutecimiento.', shame: 'Empresas que despidieron por IA, con fuentes.', news: 'El lado oscuro de la carrera de la IA, actualizado.', alts: 'Alternativas soberanas, locales y libres — e IA local.', resist: 'Protege tu mente, tus datos y organízate.', community: 'La comunidad que crea e integra alternativas.' },
+  },
+}[lang];
+
+const fronts = (['lie','cost','collapse','shame','news','alts','resist','community'] as const).map((k) => ({
+  key: k, label: t(`nav.${k}` as any), desc: (C.fronts as Record<string, string>)[k],
+}));
+---
+
+<section class="container-page pt-14 pb-6">
+  <p class="font-mono text-xs uppercase tracking-[0.2em] text-brand-2">{C.kicker}</p>
+  <h1 class="mt-4 max-w-4xl text-4xl leading-[1.05] sm:text-6xl">
+    {C.titleA}<br /><span class="text-primary">{C.titleB}</span>
+  </h1>
+  <p class="mt-6 max-w-2xl text-lg text-text/90">{C.lead}</p>
+  <div class="mt-8 flex flex-wrap gap-3">
+    <a href={localizePath('lie', lang)} class="btn-primary">{C.ctaLie}</a>
+    <a href={localizePath('cost', lang)} class="btn-ghost">{C.ctaCost}</a>
+  </div>
+</section>
+
+<Section eyebrow={C.teseEyebrow} title={C.teseTitle}>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {C.pillars.map((p) => (
+      <Card title={p.title} eyebrow={p.eyebrow} href={localizePath(p.key, lang)}>{p.body}</Card>
+    ))}
+  </div>
+</Section>
+
+<section class="container-page my-12">
+  <div class="surface-card grid items-center gap-6 p-6 sm:p-8 md:grid-cols-[1.4fr_1fr]">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.commEyebrow}</p>
+      <h2 class="mt-2 text-2xl sm:text-3xl">{C.commTitle}</h2>
+      <p class="mt-3 text-text/90">{community.aboutByLang[lang]}</p>
+      <a href={localizePath('community', lang)} class="btn-brand mt-5">{C.commCta}</a>
+    </div>
+    <img src="/brand/emblem.svg" alt="Devs Against The Machine" width="240" height="240" class="mx-auto w-48 md:w-full max-w-[16rem]" />
+  </div>
+</section>
+
+<Section eyebrow={C.numbersEyebrow} title={C.numbersTitle}>
+  <div class="grid gap-4 sm:grid-cols-3">
+    <div class="surface-card p-5">
+      <p class="font-display text-4xl font-bold text-primary">{formatLayoffs(totalLayoffs)}</p>
+      <p class="mt-1 text-sm text-muted">{C.nLayoffs}</p>
+    </div>
+    <div class="surface-card p-5">
+      <p class="font-display text-4xl font-bold text-secondary">{companies.length}</p>
+      <p class="mt-1 text-sm text-muted">{C.nCompanies}</p>
+    </div>
+    <div class="surface-card p-5">
+      <p class="font-display text-4xl font-bold text-brand-2">55%</p>
+      <p class="mt-1 text-sm text-muted">{C.nRegret}</p>
+    </div>
+  </div>
+</Section>
+
+<Section eyebrow={C.frontsEyebrow} title={C.frontsTitle}>
+  <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    {fronts.map((f) => (
+      <Card title={f.label} href={localizePath(f.key, lang)}>{f.desc}</Card>
+    ))}
+  </div>
+</Section>
+
+<InstagramCTA lang={lang} />

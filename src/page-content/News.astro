@@ -1,0 +1,35 @@
+---
+import NewsList from '../components/NewsList.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const C = {
+  pt: {
+    kicker: 'Notícias', h1: 'O lado negativo da corrida da IA',
+    lead: 'Recontratações, IA washing, estragos ambientais, data centers barrados, vazamentos, a bolha e a internet apodrecendo. Tudo com fonte. O feed completo, em tempo real, sai no Instagram.',
+  },
+  en: {
+    kicker: 'News', h1: 'The dark side of the AI race',
+    lead: 'Rehiring, AI washing, environmental harm, banned data centers, leaks, the bubble and the rotting internet. All sourced. The full, real-time feed drops on Instagram.',
+  },
+  es: {
+    kicker: 'Noticias', h1: 'El lado oscuro de la carrera de la IA',
+    lead: 'Recontrataciones, AI washing, daños ambientales, data centers bloqueados, fugas, la burbuja y la internet pudriéndose. Todo con fuente. El feed completo, en tiempo real, sale en Instagram.',
+  },
+}[lang];
+---
+
+<section class="container-page pt-14 pb-2">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.lead}</p>
+</section>
+
+<div class="my-8">
+  <NewsList lang={lang} />
+</div>
+
+<InstagramCTA lang={lang} />

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devs-against-the-machine.github.io/sitemap-index.xml

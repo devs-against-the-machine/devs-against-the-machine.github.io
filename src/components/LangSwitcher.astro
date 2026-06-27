@@ -1,0 +1,45 @@
+---
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { languages } from '../i18n/ui';
+import { pages, locales, localizePath, type Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+// Descobre a página atual pelo pathname para linkar ao equivalente em cada idioma.
+const path = Astro.url.pathname.replace(/\/$/, '');
+const segments = path.split('/').filter(Boolean); // [lang, slug?]
+const slug = segments.slice(1).join('/');
+const currentPage =
+  pages.find((p) => p.slug[lang] === slug) ?? pages.find((p) => p.key === 'home')!;
+---
+
+<div class="relative">
+  <details class="group">
+    <summary
+      class="btn-ghost cursor-pointer list-none"
+      aria-label={t('lang.label')}
+      title={t('lang.label')}
+    >
+      {lang.toUpperCase()} <span aria-hidden="true" class="text-muted">▾</span>
+    </summary>
+    <ul class="absolute right-0 z-50 mt-2 w-40 surface-card p-1 shadow-xl">
+      {(locales as readonly Lang[]).map((l) => (
+        <li>
+          <a
+            href={localizePath(currentPage.key, l)}
+            hreflang={l}
+            aria-current={l === lang ? 'true' : undefined}
+            class:list={[
+              'block rounded-md px-3 py-2 text-sm',
+              l === lang ? 'text-brand-2' : 'text-text hover:bg-border/60',
+            ]}
+          >
+            {languages[l]}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </details>
+</div>

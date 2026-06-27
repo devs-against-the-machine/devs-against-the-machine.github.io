@@ -1,0 +1,144 @@
+---
+import Section from '../components/Section.astro';
+import InstagramCTA from '../components/InstagramCTA.astro';
+import { localizePath } from '../i18n/utils';
+import type { Lang } from '../data/nav';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+
+const C = {
+  pt: {
+    kicker: 'Como Resistir', h1: 'Ação prática — individual e coletiva',
+    lead: 'Resistir não é abandonar a tecnologia: é retomar o controle dela.',
+    mindTitle: 'Mantenha a mente afiada',
+    mindText: 'Continue praticando escrever, programar e raciocinar. Use IA como apoio, nunca como substituto do pensamento — e verifique sempre as saídas. Não terceirize a competência.',
+    aiTitle: 'Use IA, mas local e sem pagar aos gigantes',
+    aiText: 'Prefira modelos abertos rodando na sua máquina: Ollama, llama.cpp, LM Studio, GPT4All, Jan, modelos do Hugging Face e da Mistral. Isso garante privacidade (seus prompts não viram treino) e independência. Veja a lista em',
+    aiAlts: 'Alternativas',
+    ownTitle: 'Busque ou crie soluções próprias e locais',
+    ownTextA: 'Prefira self-hosting e fornecedores do seu país. Não há boa alternativa?', ownTextB: 'Construa com a comunidade.',
+    dataTitle: 'Proteja seus dados (e sabote a coleta não consentida)',
+    dataList: [
+      ['Defesa de conteúdo:', 'Glaze e Nightshade protegem arte contra treino não consentido; use ai.txt/robots.txt e tags noai.'],
+      ['Menos rastros:', 'uBlock Origin, navegador com privacidade, buscadores sem rastreio.'],
+      ['Criptografia:', 'mensageria E2E, e-mail criptografado, gerenciador de senhas.'],
+    ],
+    dataNote: 'Data poisoning aqui é defesa do seu próprio conteúdo contra coleta não consentida — não ataque a sistemas de terceiros.',
+    orgTitle: 'Conscientize e organize',
+    orgTextA: 'Leve dados e fontes às conversas; apoie sindicatos e a regulação do uso de IA no trabalho; compartilhe casos do', orgShame: 'Quadro da Vergonha', orgAnd: 'e das', orgNews: 'Notícias',
+    checkTitle: 'Checklist da resistência',
+    checklist: [
+      'Trocar de buscador (Qwant, Startpage, SearXNG)',
+      'Instalar um bloqueador (uBlock Origin)',
+      'Migrar de mensageiro (Signal, Threema, Matrix)',
+      'Proteger suas obras com Glaze / Nightshade',
+      'Rodar um modelo de IA local (Ollama, LM Studio)',
+      'Migrar para self-host (Nextcloud)',
+      'Conhecer a comunidade e seguir o Instagram',
+    ],
+  },
+  en: {
+    kicker: 'How to Resist', h1: 'Practical action — individual and collective',
+    lead: 'Resisting is not abandoning technology: it is taking back control of it.',
+    mindTitle: 'Keep your mind sharp',
+    mindText: 'Keep practicing writing, coding and reasoning. Use AI as support, never as a substitute for thinking — and always verify the output. Do not outsource competence.',
+    aiTitle: 'Use AI, but local and without paying the giants',
+    aiText: 'Prefer open models running on your machine: Ollama, llama.cpp, LM Studio, GPT4All, Jan, models from Hugging Face and Mistral. This ensures privacy (your prompts do not become training data) and independence. See the list in',
+    aiAlts: 'Alternatives',
+    ownTitle: 'Find or build your own, local solutions',
+    ownTextA: 'Prefer self-hosting and vendors from your country. No good alternative?', ownTextB: 'Build it with the community.',
+    dataTitle: 'Protect your data (and sabotage non-consensual scraping)',
+    dataList: [
+      ['Content defense:', 'Glaze and Nightshade protect art against non-consensual training; use ai.txt/robots.txt and noai tags.'],
+      ['Fewer traces:', 'uBlock Origin, a privacy browser, search engines without tracking.'],
+      ['Encryption:', 'E2E messaging, encrypted email, a password manager.'],
+    ],
+    dataNote: 'Data poisoning here means defending your own content against non-consensual scraping — not attacking third-party systems.',
+    orgTitle: 'Raise awareness and organize',
+    orgTextA: 'Bring data and sources to conversations; support unions and the regulation of AI at work; share cases from the', orgShame: 'Wall of Shame', orgAnd: 'and the', orgNews: 'News',
+    checkTitle: 'Resistance checklist',
+    checklist: [
+      'Switch search engine (Qwant, Startpage, SearXNG)',
+      'Install a blocker (uBlock Origin)',
+      'Migrate messenger (Signal, Threema, Matrix)',
+      'Protect your artwork with Glaze / Nightshade',
+      'Run a local AI model (Ollama, LM Studio)',
+      'Move to self-host (Nextcloud)',
+      'Get to know the community and follow Instagram',
+    ],
+  },
+  es: {
+    kicker: 'Cómo Resistir', h1: 'Acción práctica — individual y colectiva',
+    lead: 'Resistir no es abandonar la tecnología: es retomar el control de ella.',
+    mindTitle: 'Mantén la mente afilada',
+    mindText: 'Sigue practicando escribir, programar y razonar. Usa la IA como apoyo, nunca como sustituto del pensamiento — y verifica siempre las salidas. No tercerices la competencia.',
+    aiTitle: 'Usa IA, pero local y sin pagar a los gigantes',
+    aiText: 'Prefiere modelos abiertos corriendo en tu máquina: Ollama, llama.cpp, LM Studio, GPT4All, Jan, modelos de Hugging Face y Mistral. Esto garantiza privacidad (tus prompts no se vuelven entrenamiento) e independencia. Mira la lista en',
+    aiAlts: 'Alternativas',
+    ownTitle: 'Busca o crea soluciones propias y locales',
+    ownTextA: 'Prefiere self-hosting y proveedores de tu país. ¿No hay buena alternativa?', ownTextB: 'Constrúyela con la comunidad.',
+    dataTitle: 'Protege tus datos (y sabotea la recolección no consentida)',
+    dataList: [
+      ['Defensa de contenido:', 'Glaze y Nightshade protegen el arte contra el entrenamiento no consentido; usa ai.txt/robots.txt y etiquetas noai.'],
+      ['Menos rastros:', 'uBlock Origin, navegador con privacidad, buscadores sin rastreo.'],
+      ['Cifrado:', 'mensajería E2E, correo cifrado, gestor de contraseñas.'],
+    ],
+    dataNote: 'Data poisoning aquí es defensa de tu propio contenido contra la recolección no consentida — no ataque a sistemas de terceros.',
+    orgTitle: 'Concientiza y organiza',
+    orgTextA: 'Lleva datos y fuentes a las conversaciones; apoya sindicatos y la regulación del uso de IA en el trabajo; comparte casos del', orgShame: 'Muro de la Vergüenza', orgAnd: 'y de las', orgNews: 'Noticias',
+    checkTitle: 'Checklist de la resistencia',
+    checklist: [
+      'Cambiar de buscador (Qwant, Startpage, SearXNG)',
+      'Instalar un bloqueador (uBlock Origin)',
+      'Migrar de mensajero (Signal, Threema, Matrix)',
+      'Proteger tus obras con Glaze / Nightshade',
+      'Correr un modelo de IA local (Ollama, LM Studio)',
+      'Migrar a self-host (Nextcloud)',
+      'Conocer la comunidad y seguir Instagram',
+    ],
+  },
+}[lang];
+---
+
+<section class="container-page pt-14">
+  <p class="font-mono text-xs uppercase tracking-widest text-brand-2">{C.kicker}</p>
+  <h1 class="mt-3 max-w-3xl text-4xl sm:text-5xl">{C.h1}</h1>
+  <p class="mt-5 max-w-2xl text-lg text-text/90">{C.lead}</p>
+</section>
+
+<Section title={C.mindTitle}><p>{C.mindText}</p></Section>
+
+<Section title={C.aiTitle}>
+  <p>{C.aiText} <a class="link-inline" href={localizePath('alts', lang)}>{C.aiAlts}</a>.</p>
+</Section>
+
+<Section title={C.ownTitle}>
+  <p>{C.ownTextA} <a class="link-inline" href={localizePath('community', lang)}>{C.ownTextB}</a></p>
+</Section>
+
+<Section title={C.dataTitle}>
+  <ul class="list-disc space-y-2 pl-5 marker:text-brand">
+    {C.dataList.map(([b, rest]) => <li><strong>{b}</strong> {rest}</li>)}
+  </ul>
+  <p class="rounded-lg border border-border bg-surface/60 p-3 text-sm text-muted">⚖️ {C.dataNote}</p>
+</Section>
+
+<Section title={C.orgTitle}>
+  <p>
+    {C.orgTextA} <a class="link-inline" href={localizePath('shame', lang)}>{C.orgShame}</a>
+    {' '}{C.orgAnd} <a class="link-inline" href={localizePath('news', lang)}>{C.orgNews}</a>.
+  </p>
+</Section>
+
+<Section title={C.checkTitle}>
+  <ul class="space-y-2">
+    {C.checklist.map((c) => (
+      <li class="flex items-start gap-3 surface-card p-3 text-sm">
+        <span class="mt-0.5 text-secondary" aria-hidden="true">▢</span>{c}
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<InstagramCTA lang={lang} />

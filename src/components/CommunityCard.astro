@@ -1,0 +1,26 @@
+---
+import type { CommunityProduct } from '../data/community';
+interface Props { product: CommunityProduct }
+const { product } = Astro.props;
+const statusColor = {
+  'ativo': 'text-secondary',
+  'em desenvolvimento': 'text-warning',
+  'ideia': 'text-muted',
+}[product.status];
+---
+
+<article class="surface-card flex flex-col gap-3 p-5">
+  <div class="flex items-baseline justify-between gap-2">
+    <h3 class="text-lg">{product.name}</h3>
+    <span class:list={['font-mono text-[11px] uppercase tracking-wide', statusColor]}>{product.status}</span>
+  </div>
+  <p class="text-sm text-text/90">{product.description}</p>
+  {product.replaces && <p class="text-xs text-muted">Combate: {product.replaces}</p>}
+  {product.integrations && product.integrations.length > 0 && (
+    <p class="text-xs text-muted">Integra: {product.integrations.join(', ')}</p>
+  )}
+  <div class="mt-auto flex flex-wrap gap-3 pt-2 text-sm">
+    {product.url && <a href={product.url} class="link-inline">Abrir</a>}
+    {product.repo && <a href={product.repo} target="_blank" rel="noopener" class="link-inline">Código</a>}
+  </div>
+</article>
