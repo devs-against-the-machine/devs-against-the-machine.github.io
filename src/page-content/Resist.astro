@@ -18,6 +18,14 @@ const C = {
     aiAlts: 'Alternativas',
     ownTitle: 'Busque ou crie soluções próprias e locais',
     ownTextA: 'Prefira self-hosting e fornecedores do seu país. Não há boa alternativa?', ownTextB: 'Construa com a comunidade.',
+    ghTitle: 'Apoie os projetos da comunidade no GitHub',
+    ghText: 'Todos os projetos da comunidade ficam no GitHub. Apoiar é simples — faça tudo isso em cada repositório de',
+    ghList: [
+      ['Clone:', 'baixe os repositórios e rode localmente — git clone <url-do-repo>.'],
+      ['Favorite (★ Star):', 'dê estrela em cada projeto para aumentar a visibilidade e ajudar a comunidade a crescer.'],
+      ['Siga o perfil:', 'siga The-Slopper no GitHub para acompanhar novos lançamentos e atualizações.'],
+      ['Faça fork e contribua:', 'crie um fork, abra issues e envie pull requests para colaborar com o projeto.'],
+    ],
     dataTitle: 'Proteja seus dados (e sabote a coleta não consentida)',
     dataList: [
       ['Defesa de conteúdo:', 'Glaze e Nightshade protegem arte contra treino não consentido; use ai.txt/robots.txt e tags noai.'],
@@ -35,6 +43,7 @@ const C = {
       'Proteger suas obras com Glaze / Nightshade',
       'Rodar um modelo de IA local (Ollama, LM Studio)',
       'Migrar para self-host (Nextcloud)',
+      'Clonar, favoritar e seguir os projetos no GitHub (e fazer fork para contribuir)',
       'Conhecer a comunidade e seguir o Instagram',
     ],
   },
@@ -48,6 +57,14 @@ const C = {
     aiAlts: 'Alternatives',
     ownTitle: 'Find or build your own, local solutions',
     ownTextA: 'Prefer self-hosting and vendors from your country. No good alternative?', ownTextB: 'Build it with the community.',
+    ghTitle: 'Support the community projects on GitHub',
+    ghText: 'All community projects live on GitHub. Supporting them is simple — do all of this on every repository of',
+    ghList: [
+      ['Clone:', 'download the repositories and run them locally — git clone <repo-url>.'],
+      ['Star (★):', 'star every project to boost its visibility and help the community grow.'],
+      ['Follow the profile:', 'follow The-Slopper on GitHub to keep up with new releases and updates.'],
+      ['Fork and contribute:', 'create a fork, open issues and send pull requests to collaborate on the project.'],
+    ],
     dataTitle: 'Protect your data (and sabotage non-consensual scraping)',
     dataList: [
       ['Content defense:', 'Glaze and Nightshade protect art against non-consensual training; use ai.txt/robots.txt and noai tags.'],
@@ -65,6 +82,7 @@ const C = {
       'Protect your artwork with Glaze / Nightshade',
       'Run a local AI model (Ollama, LM Studio)',
       'Move to self-host (Nextcloud)',
+      'Clone, star and follow the projects on GitHub (and fork to contribute)',
       'Get to know the community and follow Instagram',
     ],
   },
@@ -78,6 +96,14 @@ const C = {
     aiAlts: 'Alternativas',
     ownTitle: 'Busca o crea soluciones propias y locales',
     ownTextA: 'Prefiere self-hosting y proveedores de tu país. ¿No hay buena alternativa?', ownTextB: 'Constrúyela con la comunidad.',
+    ghTitle: 'Apoya los proyectos de la comunidad en GitHub',
+    ghText: 'Todos los proyectos de la comunidad están en GitHub. Apoyarlos es simple — haz todo esto en cada repositorio de',
+    ghList: [
+      ['Clona:', 'descarga los repositorios y córrelos localmente — git clone <url-del-repo>.'],
+      ['Favorito (★ Star):', 'dale estrella a cada proyecto para aumentar su visibilidad y ayudar a crecer a la comunidad.'],
+      ['Sigue el perfil:', 'sigue a The-Slopper en GitHub para estar al tanto de nuevos lanzamientos y actualizaciones.'],
+      ['Haz fork y contribuye:', 'crea un fork, abre issues y envía pull requests para colaborar con el proyecto.'],
+    ],
     dataTitle: 'Protege tus datos (y sabotea la recolección no consentida)',
     dataList: [
       ['Defensa de contenido:', 'Glaze y Nightshade protegen el arte contra el entrenamiento no consentido; usa ai.txt/robots.txt y etiquetas noai.'],
@@ -95,6 +121,7 @@ const C = {
       'Proteger tus obras con Glaze / Nightshade',
       'Correr un modelo de IA local (Ollama, LM Studio)',
       'Migrar a self-host (Nextcloud)',
+      'Clonar, marcar como favorito y seguir los proyectos en GitHub (y hacer fork para contribuir)',
       'Conocer la comunidad y seguir Instagram',
     ],
   },
@@ -115,6 +142,13 @@ const C = {
 
 <Section title={C.ownTitle}>
   <p>{C.ownTextA} <a class="link-inline" href={localizePath('community', lang)}>{C.ownTextB}</a></p>
+</Section>
+
+<Section title={C.ghTitle}>
+  <p>{C.ghText} <a class="link-inline" href="https://github.com/The-Slopper/" target="_blank" rel="noopener">The-Slopper</a>:</p>
+  <ul class="list-disc space-y-2 pl-5 marker:text-brand">
+    {C.ghList.map(([b, rest]) => <li><strong>{b}</strong> {rest}</li>)}
+  </ul>
 </Section>
 
 <Section title={C.dataTitle}>
