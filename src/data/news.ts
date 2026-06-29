@@ -239,8 +239,18 @@ export const news: NewsItem[] = [
   },
 
   // ── Segurança e vazamentos ──────────────────────────────────────────────────
-  // TODO: adicionar casos recentes de vazamento/segurança ligados a IA (ex.: dados
-  // expostos por chatbots, prompts vazados, código inseguro gerado por IA) com fonte.
+  {
+    date: '2026-06-08',
+    title: 'Falha na IA de suporte do Instagram permitiu sequestrar 20.225 contas',
+    summary:
+      'A ferramenta de recuperação de conta por IA da Meta (“High Touch Support”) não verificava se o e-mail ' +
+      'informado pertencia à conta: bastava pedir ao bot um link de redefinição de senha para um e-mail alheio. ' +
+      'Sem MFA, a conta era tomada. Exploração ativa de 17/abr a 31/mai antes de a Meta desativar o sistema.',
+    tag: 'security-leak',
+    source: { outlet: 'Help Net Security', url: 'https://www.helpnetsecurity.com/2026/06/08/instagram-ai-support-vulnerability-account-takeovers/' },
+  },
+  // TODO: adicionar mais casos de vazamento/segurança ligados a IA (ex.: prompts
+  // vazados, código inseguro gerado por IA) sempre com fonte reputada.
 ];
 
 export default news;
