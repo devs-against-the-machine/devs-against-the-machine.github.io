@@ -71,7 +71,7 @@ const C = {
   },
 }[lang];
 
-const fronts = (['lie','cost','collapse','shame','news','alts','resist','community'] as const).map((k) => ({
+const fronts = (['lie','cost','collapse','shame','alts','resist','community'] as const).map((k) => ({
   key: k, label: t(`nav.${k}` as any), desc: (C.fronts as Record<string, string>)[k],
 }));
 ---

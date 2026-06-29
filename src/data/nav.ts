@@ -17,7 +17,8 @@ export const pages: PageDef[] = [
   { key: 'lie',       inNav: true,  slug: { pt: 'a-grande-mentira',   en: 'the-great-lie',     es: 'la-gran-mentira' } },
   { key: 'collapse',  inNav: true,  slug: { pt: 'o-desastre-anunciado', en: 'the-coming-collapse', es: 'el-desastre-anunciado' } },
   { key: 'shame',     inNav: true,  slug: { pt: 'quadro-da-vergonha', en: 'wall-of-shame',     es: 'muro-de-la-verguenza' } },
-  { key: 'news',      inNav: true,  slug: { pt: 'noticias',           en: 'news',              es: 'noticias' } },
+  // Mantida publicada para SEO, mas oculta da navegação (inNav: false).
+  { key: 'news',      inNav: false, slug: { pt: 'noticias',           en: 'news',              es: 'noticias' } },
   { key: 'alts',      inNav: true,  slug: { pt: 'alternativas',       en: 'alternatives',      es: 'alternativas' } },
   { key: 'resist',    inNav: true,  slug: { pt: 'como-resistir',      en: 'how-to-resist',     es: 'como-resistir' } },
   { key: 'community', inNav: true,  slug: { pt: 'comunidade',         en: 'community',         es: 'comunidad' } },
