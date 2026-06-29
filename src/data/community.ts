@@ -67,6 +67,7 @@ export const community = {
     instagram: 'https://www.instagram.com/devs_against_the_machine/',
     art: 'https://www.instagram.com/paradoxicalpatterns/',
     github: 'https://github.com/devs-against-the-machine',
+    email: 'paradoxicalpatterns@proton.me',
   },
 };
 
